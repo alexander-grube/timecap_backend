@@ -19,8 +19,8 @@ type Azure struct {
 		Text AzureText `json:"text"`
 	} `json:"detailedMessage"`
 	Resource struct {
-		ID  int    `json:"id"`
 		URL string `json:"url"`
+		ID  int    `json:"id"`
 	} `json:"resource"`
 }
 

@@ -90,14 +90,8 @@ type Config struct {
 
 // SigningKey holds information about the recognized cryptographic keys used to sign JWTs by this program.
 type SigningKey struct {
-	// JWTAlg is the algorithm used to sign JWTs. If this value is a non-empty string, this will be checked against the
-	// "alg" value in the JWT header.
-	//
-	// https://www.rfc-editor.org/rfc/rfc7518#section-3.1
+	Key    interface{}
 	JWTAlg string
-	// Key is the cryptographic key used to sign JWTs. For supported types, please see
-	// https://github.com/golang-jwt/jwt.
-	Key interface{}
 }
 
 // makeCfg function will check correctness of supplied configuration

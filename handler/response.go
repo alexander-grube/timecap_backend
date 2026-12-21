@@ -7,12 +7,12 @@ import (
 
 type accountResponse struct {
 	Account struct {
-		Firstname string            `json:"firstname"`
-		Lastname  string            `json:"lastname"`
-		Email     string            `json:"email"`
-		Token     string            `json:"token"`
-		Role      model.AccountRole `json:"role"`
-		Organization uint			`json:"organization"`
+		Firstname    string            `json:"firstname"`
+		Lastname     string            `json:"lastname"`
+		Email        string            `json:"email"`
+		Token        string            `json:"token"`
+		Role         model.AccountRole `json:"role"`
+		Organization uint              `json:"organization"`
 	} `json:"account"`
 }
 
@@ -90,17 +90,17 @@ func newAccountDeleteResponse(a *model.Account) *accountDeleteResponse {
 
 type ticketResponse struct {
 	Ticket struct {
-		Priority    uint   `json:"priority"`
-		Type        uint   `json:"type"`
-		Status      uint   `json:"status"`
-		Topic       string `json:"topic"`
-		Description string `json:"description"`
-		Account     struct {
-			Role      uint   `json:"role"`
+		Account struct {
 			Firstname string `json:"firstname"`
 			Lastname  string `json:"lastname"`
 			Email     string `json:"email"`
+			Role      uint   `json:"role"`
 		} `json:"account"`
+		Topic       string `json:"topic"`
+		Description string `json:"description"`
+		Priority    uint   `json:"priority"`
+		Type        uint   `json:"type"`
+		Status      uint   `json:"status"`
 	} `json:"ticket"`
 }
 
@@ -122,12 +122,12 @@ func newTicketResponse(t *model.Ticket, a *model.Account) *ticketResponse {
 
 type ticketOverviewResponse struct {
 	Ticket []struct {
+		Topic       string `json:"topic"`
+		Description string `json:"description"`
 		ID          uint   `json:"id"`
 		Priority    uint   `json:"priority"`
 		Type        uint   `json:"type"`
 		Status      uint   `json:"status"`
-		Topic       string `json:"topic"`
-		Description string `json:"description"`
 	} `json:"ticket"`
 }
 
@@ -135,12 +135,12 @@ func newTicketOverviewResponse(t []*model.Ticket) *ticketOverviewResponse {
 	r := new(ticketOverviewResponse)
 	for _, v := range t {
 		r.Ticket = append(r.Ticket, struct {
+			Topic       string `json:"topic"`
+			Description string `json:"description"`
 			ID          uint   `json:"id"`
 			Priority    uint   `json:"priority"`
 			Type        uint   `json:"type"`
 			Status      uint   `json:"status"`
-			Topic       string `json:"topic"`
-			Description string `json:"description"`
 		}{
 			ID:          v.ID,
 			Topic:       v.Topic,
@@ -155,12 +155,12 @@ func newTicketOverviewResponse(t []*model.Ticket) *ticketOverviewResponse {
 
 type ticketCreatedResponse struct {
 	Ticket struct {
+		Topic       string `json:"topic"`
+		Description string `json:"description"`
 		Priority    uint   `json:"priority"`
 		Type        uint   `json:"type"`
 		Status      uint   `json:"status"`
 		AccountID   uint   `json:"account_id"`
-		Topic       string `json:"topic"`
-		Description string `json:"description"`
 	} `json:"ticket"`
 }
 

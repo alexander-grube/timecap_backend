@@ -53,11 +53,11 @@ func (r *accountRegisterRequest) bind(c fiber.Ctx, a *model.Account, v *Validato
 
 type accountUpdateRequest struct {
 	Account struct {
-		Role      int    `json:"role"`
 		Firstname string `json:"firstname"`
 		Lastname  string `json:"lastname"`
 		Email     string `json:"email"`
 		Password  string `json:"password"`
+		Role      int    `json:"role"`
 	} `json:"account"`
 }
 
@@ -116,11 +116,11 @@ func (r *accountLoginRequest) bind(c fiber.Ctx, v *Validator) error {
 
 type ticketCreateRequest struct {
 	Ticket struct {
+		Topic       string `json:"topic" validate:"required"`
+		Description string `json:"description" validate:"required"`
 		Priority    uint   `json:"priority" validate:"required"`
 		Type        uint   `json:"type" validate:"required"`
 		Status      uint   `json:"status" validate:"required"`
-		Topic       string `json:"topic" validate:"required"`
-		Description string `json:"description" validate:"required"`
 		ProjectID   uint   `json:"project_id" validate:"required"`
 	} `json:"ticket"`
 }
@@ -169,12 +169,12 @@ func (r *ticketCreateRequest) bind(c fiber.Ctx, t *model.Ticket, v *Validator, a
 
 type ticketUpdateRequest struct {
 	Ticket struct {
+		Topic       string `json:"topic"`
+		Description string `json:"description"`
 		ID          uint   `json:"id"`
 		Priority    uint   `json:"priority"`
 		Type        uint   `json:"type"`
 		Status      uint   `json:"status"`
-		Topic       string `json:"topic"`
-		Description string `json:"description"`
 	} `json:"ticket"`
 }
 
@@ -254,8 +254,8 @@ type azureCreateTicketRequest struct {
 		Text string `json:"text"`
 	} `json:"detailedMessage"`
 	Resource struct {
-		ID  int    `json:"id"`
 		URL string `json:"url"`
+		ID  int    `json:"id"`
 	} `json:"resource"`
 }
 

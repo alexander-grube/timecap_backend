@@ -18,14 +18,14 @@ const (
 
 type Account struct {
 	gorm.Model
-	Firstname string
-	Lastname  string
-	Email     string `gorm:"typevarchar(100);uniqueIndex"`
-	Password  string
-	Role      AccountRole
-	Tickets  []Ticket `gorm:"foreignkey:AccountID"`
-	Projects []Project `gorm:"many2many:project_accounts;"`
-	Organization Organization `gorm:"foreignKey:OrganizationID"`
+	Firstname      string
+	Lastname       string
+	Email          string `gorm:"typevarchar(100);uniqueIndex"`
+	Password       string
+	Organization   Organization `gorm:"foreignKey:OrganizationID"`
+	Tickets        []Ticket     `gorm:"foreignkey:AccountID"`
+	Projects       []Project    `gorm:"many2many:project_accounts;"`
+	Role           AccountRole
 	OrganizationID uint
 }
 
